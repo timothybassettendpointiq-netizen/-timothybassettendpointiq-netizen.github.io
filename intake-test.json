@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "title": "Discussion items and feedback",
+  "notice": "Please do not enter tenant data or student details.",
+  "submitLabel": "Submit",
+  "successMessage": "Submitted. Thank you.",
+  "project": {
+    "source": "url",
+    "param": "project",
+    "default": "1217520436302585"
+  },
+  "fields": [
+    {
+      "id": "taskType",
+      "label": "Task Type",
+      "type": "select",
+      "required": true,
+      "options": ["Feature Request", "Bug", "Enhancement", "Question", "Risk"]
+    },
+    {
+      "id": "phase",
+      "label": "Project Phase / Task Purpose",
+      "type": "select",
+      "required": true,
+      "options": ["Config", "Pre-UAT", "UAT", "TechConnect", "Project Meeting", "Data Migrations"]
+    },
+    {
+      "id": "name",
+      "label": "Name",
+      "type": "text",
+      "required": true,
+      "autocomplete": "name"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "type": "email",
+      "required": false,
+      "autocomplete": "email",
+      "hint": "This field is used to add you as a watcher to your ticket so that you can receive notifications if you are a member of the project."
+    },
+    {
+      "id": "impact",
+      "label": "Business Impact",
+      "type": "select",
+      "required": true,
+      "options": ["Critical/Blocker", "High", "Medium", "Low"]
+    },
+    {
+      "id": "summary",
+      "label": "Title / Ticket summary",
+      "type": "text",
+      "required": true,
+      "placeholder": "What is the summary of your issue"
+    },
+    {
+      "id": "stepsToReproduce",
+      "label": "Steps to reproduce",
+      "type": "textarea",
+      "required": true,
+      "showWhen": { "field": "phase", "equals": "UAT" }
+    },
+    {
+      "id": "expectedBehaviour",
+      "label": "Expected behaviour",
+      "type": "textarea",
+      "required": true,
+      "showWhen": { "field": "phase", "equals": "UAT" }
+    },
+    {
+      "id": "actualBehaviour",
+      "label": "Actual behaviour",
+      "type": "textarea",
+      "required": true,
+      "showWhen": { "field": "phase", "equals": "UAT" }
+    },
+    {
+      "id": "details",
+      "label": "Details",
+      "type": "textarea",
+      "required": true,
+      "requiredWhen": { "field": "phase", "notEquals": "UAT" },
+      "placeholder": "Enter your details",
+      "hint": "Please add as much information as possible. If you are reporting a bug, please include steps to reproduce and URL. For feature requests, please also include a business case for the request."
+    }
+  ]
+}
