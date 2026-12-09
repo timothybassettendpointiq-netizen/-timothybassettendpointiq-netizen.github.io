@@ -4,44 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intake Form</title>
-<style>
-/* VOICE: calm, plain service form. IDEA: a clean paper request slip.
-   PICTURE: the form itself, one column. COLOUR/TYPE: white or deep slate, teal accent, system font.
-   LAYOUT: one centred column, max 40rem, stacks naturally on phones. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f6f5f1,#14181f);--surface:light-dark(#ffffff,#1c222c);
-  --ink:light-dark(#1d2430,#e8ebf0);--muted:light-dark(#5b6472,#9aa3b2);
-  --line:light-dark(#d9d6cc,#303846);--accent:light-dark(#0f6b6b,#4fb3b3);
-  --accent-ink:light-dark(#ffffff,#0b1416);--warn-bg:light-dark(#fff4dc,#3a2e12);
-  --warn-ink:light-dark(#6b4a00,#f5d78a);--err:light-dark(#a12622,#ff8a84);--ok:light-dark(#1f6b3a,#7fd49b)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:40rem;margin:0 auto;padding:2rem 16px 3rem}
-h1{margin:0 0 .75rem;font-size:clamp(1.5rem,4vw,2rem);line-height:1.1;text-wrap:balance}
-.notice{background:var(--warn-bg);color:var(--warn-ink);padding:.75rem 1rem;border-radius:8px;margin-bottom:1.25rem}
-form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem;display:grid;gap:1.1rem}
-.field{display:grid;gap:.35rem}
-.field>label{font-weight:600}
-.req{color:var(--err);white-space:nowrap}
-.hint{color:var(--muted);font-size:13px;margin:0}
-.field-err{color:var(--err);font-size:13px;margin:0}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;width:100%;min-height:44px}
-textarea{min-height:7rem;resize:vertical}
-[aria-invalid="true"]{border-color:var(--err)}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-button{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:.65rem 1.2rem;min-height:44px;cursor:pointer}
-button:disabled{opacity:.5;cursor:default}
-#status{margin:0;color:var(--muted)}
-#status.err{color:var(--err)}#status.ok{color:var(--ok)}
-.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.loading{color:var(--muted)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <img src="eiq-logo.png" alt="Endpoint IQ">
+  </div>
+</header>
+
 <main>
+  <p class="eyebrow">Endpoint IQ</p>
   <h1 id="title">Loading form…</h1>
   <div class="notice" id="notice" hidden></div>
   <p class="loading" id="loading">Loading the form. One moment.</p>
@@ -225,9 +198,7 @@ button:disabled{opacity:.5;cursor:default}
     if (config.submitLabel) els.submit.textContent = config.submitLabel;
     projectId = readProject(config.project);
     config.fields.forEach((f) => els.fields.append(buildField(f)));
-    els.fields.style.display = 'grid';
-    els.fields.style.gap = '1.1rem';
-    els.loading.hidden = true;
+        els.loading.hidden = true;
     els.form.hidden = false;
     refresh();
   };
